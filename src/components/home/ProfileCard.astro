@@ -1,0 +1,79 @@
+---
+import { site } from '../../data/site';
+
+// Each line of the "developer" object. Arrays render as ["a", "b"].
+const rows: [string, string | readonly string[]][] = [
+  ['name', site.name],
+  ['role', 'Software Developer'],
+  ['focus', site.profile.focus],
+  ['stack', site.profile.stack],
+  ['basedIn', site.profile.basedIn],
+  ['currently', site.profile.currently],
+];
+
+const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const str = (text: string) => `<span class="str">"${escape(text)}"</span>`;
+
+// Built as text so the indentation inside <pre> stays exact.
+const code = [
+  '<span class="kw">const</span> developer = {',
+  ...rows.map(([key, value]) => {
+    const rendered = typeof value === 'string' ? str(value) : `[${value.map(str).join(', ')}]`;
+    return `  ${key}: ${rendered},`;
+  }),
+  '};',
+].join('\n');
+---
+
+<div class="card">
+  <p class="head">
+    <span>profile.ts</span>
+    <span class="lang">TypeScript</span>
+  </p>
+  <pre class="code" aria-label="Developer profile summary"><code set:html={code} /></pre>
+</div>
+
+<style>
+  .card {
+    padding: 20px 24px 28px;
+    background: var(--rose);
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  .head {
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--pink);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .lang {
+    padding: 2px 8px;
+    border-radius: 2px;
+    background: var(--pink);
+    color: var(--rose-deep);
+  }
+  .code {
+    margin: 0;
+    padding: 20px;
+    overflow-x: auto;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius);
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.75;
+    white-space: pre;
+  }
+  .code :global(.kw) {
+    color: var(--powder);
+  }
+  .code :global(.str) {
+    color: var(--pink);
+  }
+</style>

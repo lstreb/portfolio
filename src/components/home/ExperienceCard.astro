@@ -1,0 +1,297 @@
+---
+import type { Company } from '../../data/experience';
+
+interface Props {
+  item: Company;
+}
+
+const { item } = Astro.props;
+const current = !!item.current;
+const multi = item.roles.length > 1;
+const newest = item.roles[0];
+const oldest = item.roles[item.roles.length - 1];
+const start = oldest.start;
+const end = newest.end;
+---
+
+<li class:list={['card', current ? 'card--current' : 'card--past']}>
+  <div class="side">
+    {current && <p class="kicker">Current company</p>}
+    <p class="dates">
+      {start}<br />
+      <span class="aside">— {end ?? 'present'}</span>
+    </p>
+    <p class="where">
+      {item.location}{item.type && ` · ${item.type}`}
+    </p>
+    {multi && <p class="count">{item.roles.length} roles</p>}
+  </div>
+
+  <div class="body">
+    {
+      multi ? (
+        <>
+          <h3 class="company">
+            {item.url ? (
+              <a href={item.url} target="_blank" rel="noopener" class="company-link">
+                {item.company}
+              </a>
+            ) : (
+              item.company
+            )}
+          </h3>
+          <ol class="roles" aria-label={`Roles at ${item.company}, most recent first`}>
+            {item.roles.map((role, i) => (
+              <li class="role">
+                <span class="rail" aria-hidden="true">
+                  <span class:list={['marker', { 'marker--first': i === 0 }]}></span>
+                  {i < item.roles.length - 1 && <span class="line"></span>}
+                </span>
+                <div class="role-body">
+                  <p class="role-title">{role.title}</p>
+                  <p class="role-dates">
+                    {role.start} — {role.end ?? 'present'}
+                  </p>
+                  <p class="summary">{role.summary}</p>
+                  {role.contributions && role.contributions.length > 0 && (
+                    <ul class="contributions">
+                      {role.contributions.map((c) => (
+                        <li>{c}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {role.tech && role.tech.length > 0 && (
+                    <ul class:list={['tags', current ? 'tags--pink' : 'tags--powder']} aria-label="Technologies">
+                      {role.tech.map((t) => (
+                        <li>{t}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </>
+      ) : (
+        <>
+          <h3 class="company">
+            {newest.title} <span class="aside">at</span>{' '}
+            {item.url ? (
+              <a href={item.url} target="_blank" rel="noopener" class="company-link">
+                {item.company}
+              </a>
+            ) : (
+              item.company
+            )}
+          </h3>
+          <p class="summary">{newest.summary}</p>
+          {newest.contributions && newest.contributions.length > 0 && (
+            <ul class="contributions">
+              {newest.contributions.map((c) => (
+                <li>{c}</li>
+              ))}
+            </ul>
+          )}
+          {newest.tech && newest.tech.length > 0 && (
+            <ul class:list={['tags', current ? 'tags--pink' : 'tags--powder']} aria-label="Technologies">
+              {newest.tech.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+          )}
+        </>
+      )
+    }
+  </div>
+</li>
+
+<style>
+  .card {
+    display: flex;
+    flex-wrap: wrap;
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+    transition: transform 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+  }
+  .card--current {
+    background: var(--rose);
+    color: #fff;
+  }
+  .card--past {
+    background: var(--paper);
+  }
+
+  .side {
+    flex: 1 1 220px;
+    padding: 28px;
+    border-right: var(--outline);
+  }
+  .kicker {
+    margin: 0 0 10px;
+    color: var(--pink);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .dates {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+  .where {
+    margin: 12px 0 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .card--current .where {
+    color: var(--pink);
+  }
+  .count {
+    display: inline-block;
+    margin: 14px 0 0;
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: var(--ink);
+    color: var(--pink);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .card--current .count {
+    background: var(--pink);
+    color: var(--ink);
+  }
+
+  .body {
+    flex: 999 1 420px;
+    min-width: 0;
+    padding: 28px;
+  }
+  .company {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .company-link {
+    color: var(--teal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .card--current .company-link {
+    color: #fff;
+    text-decoration-color: rgba(255, 255, 255, 0.5);
+  }
+  .company-link:hover {
+    color: var(--rose);
+  }
+  .card--current .company-link:hover {
+    color: #fff;
+    text-decoration-color: #fff;
+  }
+
+  .summary {
+    margin: 10px 0 0;
+    color: var(--ink-2);
+  }
+  .contributions {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--ink-2);
+  }
+  .card--current .summary,
+  .card--current .contributions {
+    color: #fbe7ed;
+  }
+
+  .roles {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+  .role {
+    display: flex;
+    gap: 16px;
+  }
+  .role:not(:last-child) {
+    padding-bottom: 22px;
+  }
+  .rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 7px;
+  }
+  .marker {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: var(--outline);
+    background: var(--paper);
+  }
+  .marker--first {
+    background: var(--rose);
+  }
+  .card--current .marker {
+    background: var(--rose);
+    border-color: var(--pink);
+  }
+  .card--current .marker--first {
+    background: var(--pink);
+    border-color: var(--ink);
+  }
+  .line {
+    flex: 1;
+    width: 2px;
+    margin-top: 4px;
+    background: var(--ink);
+  }
+  .card--current .line {
+    background: var(--pink);
+  }
+  .role-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .role-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .role-dates {
+    margin: 2px 0 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .card--current .role-dates {
+    color: var(--pink);
+  }
+  .role .tags {
+    margin-top: 12px;
+  }
+
+  @media (max-width: 700px) {
+    .side {
+      border-right: 0;
+      border-bottom: var(--outline);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover {
+      transform: none;
+    }
+  }
+</style>

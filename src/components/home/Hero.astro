@@ -1,0 +1,136 @@
+---
+import { site } from '../../data/site';
+import Icon from '../Icon.astro';
+import ProfileCard from './ProfileCard.astro';
+
+// Splits the name over two lines, like the design ("[Your" / "Name]").
+const [firstName, ...rest] = site.name.split(' ');
+const lastName = rest.join(' ');
+---
+
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="text">
+    <p class="labels">
+      <span class="label label--dark">{site.role}</span>
+      <span class="label label--outline">{site.location}</span>
+    </p>
+
+    <h1 id="hero-title" class="name">
+      {firstName}{lastName && <><br />{lastName}</>}<span class="dot">.</span>
+    </h1>
+
+    <p class="tagline">
+      builds <mark>{site.highlight}</mark> with care for the details.
+    </p>
+
+    <p class="intro">{site.intro}</p>
+
+    <div class="actions">
+      <a href="/projects" class="btn btn--primary">
+        View projects <Icon name="arrow-right" />
+      </a>
+      <a href="#resume" class="btn btn--secondary">
+        Résumé <Icon name="arrow-down" />
+      </a>
+      <span class="socials">
+        <a href={site.github} target="_blank" rel="noopener" class="btn btn--icon" aria-label="GitHub (opens in new tab)">
+          <Icon name="github" size={20} strokeWidth={1.75} />
+        </a>
+        <a href={site.linkedin} target="_blank" rel="noopener" class="btn btn--icon" aria-label="LinkedIn (opens in new tab)">
+          <Icon name="linkedin" size={20} strokeWidth={1.75} />
+        </a>
+      </span>
+    </div>
+  </div>
+
+  <div class="card">
+    <ProfileCard />
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 56px;
+    padding-block: clamp(40px, 6vw, 80px) clamp(56px, 7vw, 96px);
+  }
+  .text {
+    flex: 999 1 560px;
+    min-width: 0;
+  }
+  .card {
+    flex: 1 1 380px;
+    min-width: 0;
+  }
+
+  .labels {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .label {
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+  .label--dark {
+    background: var(--ink);
+    color: var(--pink);
+  }
+  .label--outline {
+    padding: 3px 10px;
+    border: 1px solid var(--ink);
+  }
+
+  .name {
+    margin: 28px 0 0;
+    font-size: clamp(60px, 9.6vw, 140px);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+  }
+  .dot {
+    color: var(--rose);
+  }
+
+  .tagline {
+    margin: 24px 0 0;
+    max-width: 16em;
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.6vw, 48px);
+    font-style: italic;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .tagline mark {
+    padding: 0 8px;
+    border-radius: 2px;
+    background: var(--pink);
+    color: inherit;
+  }
+
+  .intro {
+    margin: 24px 0 0;
+    max-width: 32em;
+    color: var(--ink-2);
+    font-size: 18px;
+  }
+
+  .actions {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .socials {
+    display: flex;
+    gap: 8px;
+  }
+</style>

@@ -1,0 +1,38 @@
+/* Design tokens — the same values shown on the System page (src/data/tokens.ts). */
+:root {
+  /* Color */
+  --ink: #08090a;
+  --ink-2: #3a3f44;
+  --muted: #5c6167;
+  --paper: #f8f5f2;
+  --surface: #fdfbf9;
+  --line: #e4ddd8;
+  --rose: #982649;
+  --rose-deep: #7a1c3a;
+  --wine: #bd4f6c;
+  --pink: #f4ccd7;
+  --rose-tint: #f6e8ec;
+  --teal: #096b72;
+  --teal-light: #d7ecec;
+  --powder: #93b5c6;
+  --powder-tint: #e8eff3;
+
+  /* Type */
+  --sans: 'Geist', system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+  --serif: 'Instrument Serif', Georgia, serif;
+
+  /* Shape */
+  --outline: 2px solid var(--ink);
+  --radius: 3px;
+  --radius-lg: 4px;
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-lift: 6px 6px 0 var(--ink);
+  --shadow-card: 8px 8px 0 var(--ink);
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --section-y: clamp(64px, 9vw, 112px);
+}

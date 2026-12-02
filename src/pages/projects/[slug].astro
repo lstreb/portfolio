@@ -1,0 +1,424 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+
+// One page per project that has `caseStudy: true`.
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  const studies = all.filter((p) => p.data.caseStudy);
+  return studies.map((project) => {
+    const index = all.findIndex((p) => p.id === project.id);
+    const next = all[index + 1] ?? null;
+    return { params: { slug: project.id }, props: { project, next, number: index + 1 } };
+  });
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  next: CollectionEntry<'projects'> | null;
+  number: number;
+}
+
+const { project, next, number } = Astro.props;
+const p = project.data;
+const { Content, headings } = await render(project);
+const sections = headings.filter((h) => h.depth === 2);
+const num = String(number).padStart(2, '0');
+const nextHref = next ? (next.data.caseStudy ? `/projects/${next.id}` : next.data.repo ?? next.data.live ?? '/projects') : '/projects';
+const nextExternal = !!next && !next.data.caseStudy && !!(next.data.repo ?? next.data.live);
+
+const facts = [
+  { label: 'My role', value: p.myRole },
+  { label: 'Timeline', value: p.timeline },
+  { label: 'Stack', value: p.tech.join(' · ') },
+  { label: 'Status', value: p.status },
+].filter((f) => f.value);
+---
+
+<BaseLayout title={`${p.title} — ${site.name}`} description={p.summary ?? p.description} currentPage="projects">
+  <section class="hero container" aria-labelledby="cs-title">
+    <p class="crumbs">
+      <a href="/projects" class="crumb-link">Projects</a>
+      <span aria-hidden="true">/</span>
+      <span>Case study · P—{num}</span>
+      {p.featured && <span class="badge">Featured</span>}
+    </p>
+    <h1 id="cs-title" class="title">{p.title}<span class="dot">.</span></h1>
+    {p.tagline && <p class="tagline">{p.tagline}</p>}
+    <p class="summary">{p.summary ?? p.description}</p>
+
+    <div class="actions">
+      {
+        p.live && (
+          <a href={p.live} target="_blank" rel="noopener" class="btn btn--primary">
+            Open live demo <Icon name="arrow-up-right" />
+          </a>
+        )
+      }
+      {
+        p.repo && (
+          <a href={p.repo} target="_blank" rel="noopener" class="btn btn--secondary">
+            View source <Icon name="arrow-up-right" />
+          </a>
+        )
+      }
+    </div>
+
+    {
+      facts.length > 0 && (
+        <dl class="facts">
+          {facts.map((f) => (
+            <div class="fact">
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+  </section>
+
+  <div class="container">
+    <figure class="cover">
+      {
+        p.cover ? (
+          <img src={p.cover} alt={p.coverCaption ?? `Screenshot of ${p.title}`} class="cover__img" />
+        ) : (
+          <div class="cover__placeholder" role="img" aria-label="Screenshot placeholder">
+            <span>[Screenshot or short screen recording — 16:9]</span>
+          </div>
+        )
+      }
+      {p.coverCaption && <figcaption>Fig. 1 — {p.coverCaption}</figcaption>}
+    </figure>
+  </div>
+
+  <div class="container body">
+    {
+      sections.length > 0 && (
+        <nav class="toc" aria-label="On this page">
+          <p class="toc__label">On this page</p>
+          <ol>
+            {sections.map((s, i) => (
+              <li>
+                <a href={`#${s.slug}`}>
+                  <span class="toc__num">{String(i + 1).padStart(2, '0')}</span>
+                  {s.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    <article class="prose">
+      <Content />
+    </article>
+  </div>
+
+  <div class="container">
+    <nav class="pager" aria-label="More projects">
+      <a href="/projects" class="pager__link">
+        <span class="pager__small">← Back</span>
+        <span class="pager__big">All projects</span>
+      </a>
+      {
+        next && (
+          <a
+            href={nextHref}
+            class="pager__link pager__link--next"
+            {...(nextExternal ? { target: '_blank', rel: 'noopener' } : {})}
+          >
+            <span class="pager__small">Next · P—{String(number + 1).padStart(2, '0')} →</span>
+            <span class="pager__big">{next.data.title}</span>
+          </a>
+        )
+      }
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(56px, 8vw, 96px) 48px;
+  }
+  .crumbs {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .crumb-link {
+    color: var(--rose);
+    text-decoration: none;
+  }
+  .crumb-link:hover {
+    text-decoration: underline;
+  }
+  .badge {
+    padding: 1px 8px;
+    border-radius: 2px;
+    background: var(--rose);
+    color: #fff;
+    font-weight: 500;
+  }
+  .title {
+    margin: 16px 0 0;
+    max-width: 14ch;
+    font-size: clamp(48px, 7.5vw, 104px);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.92;
+  }
+  .dot {
+    color: var(--rose);
+  }
+  .tagline {
+    margin: 10px 0 0;
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 40px);
+    font-style: italic;
+    line-height: 1.1;
+    color: var(--rose);
+  }
+  .summary {
+    margin: 24px 0 0;
+    max-width: 34em;
+    font-size: clamp(18px, 1.7vw, 22px);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .actions {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .facts {
+    margin: 56px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    border-top: var(--outline);
+    border-bottom: 1px solid var(--line);
+  }
+  .fact {
+    padding: 18px 24px 20px 0;
+  }
+  .fact dt {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .fact dd {
+    margin: 6px 0 0;
+    font-size: 16px;
+  }
+
+  .cover {
+    margin: 0;
+  }
+  .cover__img,
+  .cover__placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 520px;
+    object-fit: cover;
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  .cover__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--rose);
+  }
+  .cover__placeholder span {
+    padding: 10px 14px;
+    background: var(--pink);
+    border: var(--outline);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .cover figcaption {
+    margin-top: 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .body {
+    padding-block: var(--section-y);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+  }
+  .toc {
+    flex: 1 1 200px;
+  }
+  .toc__label {
+    margin: 0 0 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--outline);
+    font-size: 15px;
+  }
+  .toc li {
+    border-bottom: 1px solid var(--line);
+  }
+  .toc a {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .toc a:hover {
+    color: var(--rose);
+  }
+  .toc__num {
+    padding-top: 2px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--rose);
+  }
+
+  /* Markdown content */
+  .prose {
+    flex: 999 1 560px;
+    min-width: 0;
+    max-width: 680px;
+    counter-reset: section;
+  }
+  .prose :global(h2) {
+    margin: 56px 0 0;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    counter-increment: section;
+    scroll-margin-top: 90px;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(h2::before) {
+    content: counter(section, decimal-leading-zero);
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--rose);
+  }
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 16px 0 0;
+    color: var(--ink-2);
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 18px;
+  }
+  .prose :global(li + li) {
+    margin-top: 8px;
+  }
+  .prose :global(strong) {
+    color: var(--ink);
+  }
+  .prose :global(blockquote) {
+    margin: 28px 0 0;
+    padding: 24px 28px;
+    background: var(--pink);
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+    font-family: var(--serif);
+    font-size: 30px;
+    font-style: italic;
+    line-height: 1.15;
+  }
+  .prose :global(blockquote p) {
+    margin: 0;
+    color: var(--ink);
+  }
+  .prose :global(pre) {
+    margin: 24px 0 0;
+    padding: 20px;
+    overflow-x: auto;
+    border-radius: var(--radius);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .prose :global(code) {
+    font-family: var(--mono);
+  }
+  .prose :global(:not(pre) > code) {
+    padding: 1px 6px;
+    border-radius: 2px;
+    background: var(--rose-tint);
+    font-size: 0.9em;
+  }
+  .prose :global(img) {
+    margin-top: 24px;
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+  }
+  .prose :global(a) {
+    color: var(--teal);
+  }
+
+  .pager {
+    margin-bottom: var(--section-y);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    border-top: var(--outline);
+    border-bottom: 1px solid var(--line);
+  }
+  .pager__link {
+    display: block;
+    padding: 24px 16px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  .pager__link:hover {
+    background: var(--rose-tint);
+    color: var(--ink);
+  }
+  .pager__link--next {
+    text-align: right;
+  }
+  .pager__small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .pager__big {
+    display: block;
+    margin-top: 6px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+</style>

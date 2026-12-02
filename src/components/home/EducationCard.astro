@@ -1,0 +1,152 @@
+---
+import type { Education } from '../../data/education';
+
+interface Props {
+  item: Education;
+  variant?: 'dark' | 'light';
+}
+
+const { item, variant = 'light' } = Astro.props;
+---
+
+<article class:list={['card', `card--${variant}`]}>
+  <p class="dates">{item.start} — {item.end}</p>
+  <h3 class="degree">{item.degree}</h3>
+  <p class="institution">{item.institution}</p>
+  {item.note && <p class="note">{item.note}</p>}
+
+  {
+    item.honours && item.honours.length > 0 && (
+      <div class="honours">
+        <p class="honours-label">Honours</p>
+        <ul>
+          {item.honours.map((h) => (
+            <li>
+              <span class="bullet" aria-hidden="true"></span>
+              <span>
+                <span class="honour-name">{h.name}</span>
+                <span class="honour-meta">
+                  {h.issuer} · {h.year}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .card {
+    align-self: start;
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    transition: transform 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+  }
+  .card--dark {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .card--light {
+    background: var(--paper);
+    border: var(--outline);
+  }
+
+  .dates {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .card--dark .dates {
+    color: var(--powder);
+  }
+  .degree {
+    margin: 14px 0 0;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .institution {
+    margin: 4px 0 0;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-style: italic;
+    color: var(--rose);
+  }
+  .card--dark .institution {
+    color: var(--pink);
+  }
+  .note {
+    margin: 16px 0 0;
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+  .card--dark .note {
+    color: #cfd4d8;
+  }
+
+  .honours {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: var(--pink);
+    color: var(--ink);
+  }
+  .honours-label {
+    margin: 0;
+    color: var(--rose);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .honours ul {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+  }
+  .honours li {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+  }
+  .honours li:first-child {
+    padding-top: 0;
+  }
+  .honours li:last-child {
+    padding-bottom: 0;
+  }
+  .honours li:not(:last-child) {
+    border-bottom: 1px solid rgba(8, 9, 10, 0.18);
+  }
+  .bullet {
+    width: 11px;
+    height: 11px;
+    margin-top: 7px;
+    flex-shrink: 0;
+    border-radius: 2px;
+    background: var(--rose);
+  }
+  .honour-name {
+    display: block;
+    font-weight: 600;
+  }
+  .honour-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover {
+      transform: none;
+    }
+  }
+</style>

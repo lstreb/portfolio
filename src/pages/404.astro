@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={`Page not found — ${site.name}`}>
+  <section class="nf container">
+    <p class="eyebrow">(404)</p>
+    <h1 class="title">Nothing <span class="aside">here.</span></h1>
+    <p class="text">The page you’re looking for moved or never existed.</p>
+    <div class="actions">
+      <a href="/" class="btn btn--primary">Back home <Icon name="arrow-right" /></a>
+      <a href="/projects" class="btn btn--secondary">See projects</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding-block: clamp(80px, 14vw, 180px);
+  }
+  .title {
+    margin: 14px 0 0;
+    font-size: clamp(64px, 11vw, 160px);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+  }
+  .title .aside {
+    color: var(--rose);
+  }
+  .text {
+    margin: 24px 0 0;
+    font-size: 19px;
+    color: var(--ink-2);
+  }
+  .actions {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

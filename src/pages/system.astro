@@ -1,0 +1,1170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { colorTokens, pairIds } from '../data/tokens';
+import { contrastRatio, grade, readableText } from '../lib/contrast';
+
+const byId = Object.fromEntries(colorTokens.map((t) => [t.id, t]));
+const initial = byId.rose;
+const onPaper = contrastRatio(initial.hex, '#F8F5F2');
+const onWhite = contrastRatio(initial.hex, '#FFFFFF');
+const gradeColor = (g: string) => (g === 'Fail' ? 'var(--rose)' : 'var(--teal)');
+
+const pairFg = byId.ink;
+const pairBg = byId.pink;
+const pairRatio = contrastRatio(pairFg.hex, pairBg.hex);
+
+const palette = [
+  { name: 'Cherry Rose', hex: '#982649', bg: 'var(--rose)', fg: '#fff' },
+  { name: 'Rose Wine', hex: '#BD4F6C', bg: 'var(--wine)', fg: '#fff' },
+  { name: 'Powder Blue', hex: '#93B5C6', bg: 'var(--powder)', fg: 'var(--ink)' },
+  { name: 'Stormy Teal', hex: '#096B72', bg: 'var(--teal)', fg: '#fff' },
+  { name: 'Black', hex: '#08090A', bg: 'var(--ink)', fg: 'var(--paper)' },
+];
+
+const share = [
+  { name: 'Paper', pct: 40, color: 'var(--paper)' },
+  { name: 'Ink', pct: 20, color: 'var(--ink)' },
+  { name: 'Cherry Rose', pct: 14, color: 'var(--rose)' },
+  { name: 'Powder', pct: 10, color: 'var(--powder)' },
+  { name: 'Pink', pct: 8, color: 'var(--pink)' },
+  { name: 'Teal', pct: 5, color: 'var(--teal)' },
+  { name: 'Rose Wine', pct: 3, color: 'var(--wine)' },
+];
+
+const typeRows = [
+  { meta: 'display · Geist 700 · −5.5%', cls: 'spec-display', text: 'Ship it' },
+  { meta: 'aside · Instrument Serif italic', cls: 'spec-aside', text: 'with care for the details' },
+  { meta: 'h3 · Geist 600 · 24', cls: 'spec-h3', text: 'Role at Company' },
+  { meta: 'body · Geist 400 · 17/1.6', cls: 'spec-body', text: 'Body copy stays short and scannable: two or three sentences per paragraph, around 65 characters per line.' },
+];
+
+const stateNotes = {
+  default: 'Rose with a hard black shadow for the one main action; paper with a black outline for the second.',
+  hover: 'Hover lifts the primary button onto its shadow and fills secondary with pink. 150ms, and off for reduced motion.',
+  focus: 'Keyboard focus: 2px Stormy Teal ring with an offset, on every interactive element.',
+  disabled: 'Disabled drops color and shadow, and always explains why nearby (e.g. “PDF not added yet”).',
+};
+---
+
+<BaseLayout title={`System — ${site.name}`} currentPage="system">
+  <!-- Header -->
+  <section class="head" aria-labelledby="sys-title">
+    <div class="container head__inner">
+      <p class="head__eyebrow">(System) — v1.0 · {colorTokens.length} tokens · 3 typefaces</p>
+      <h1 id="sys-title" class="head__title">The system <span class="aside">behind the site.</span></h1>
+      <div class="head__row">
+        <p class="head__text">
+          Tokens, type and components, rendered live from the same values the rest of the site uses. Pick a color,
+          test a pair, flip component states.
+        </p>
+        <nav aria-label="On this page" class="jumps">
+          <a href="#color">01 Color</a>
+          <a href="#type">02 Type</a>
+          <a href="#components">03 Components</a>
+          <a href="#principles">04 Principles</a>
+        </nav>
+      </div>
+    </div>
+    <ul class="palette" aria-label="Core palette">
+      {
+        palette.map((c) => (
+          <li style={`background: ${c.bg}; color: ${c.fg}`}>
+            <span class="palette__name">{c.name}</span>
+            <span class="palette__hex">{c.hex}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- (01) Color -->
+  <section id="color" class="container section" aria-labelledby="color-title">
+    <div class="section__head">
+      <h2 id="color-title" class="section__title">
+        <span class="section__num">(01)</span>Color<span class="aside">, with intent</span>
+      </h2>
+      <p class="section__text">
+        Cherry Rose leads; black anchors; Powder Blue and pink carry whole sections; teal marks links and focus; Rose
+        Wine adds warmth on hover.
+      </p>
+    </div>
+
+    <figure class="share">
+      <div
+        class="share__bar"
+        role="img"
+        aria-label={`Approximate share of each color across the site: ${share.map((s) => `${s.name} ${s.pct}%`).join(', ')}`}
+      >
+        {share.map((s) => <span style={`flex: ${s.pct}; background: ${s.color}`}></span>)}
+      </div>
+      <figcaption class="share__legend">
+        {share.map((s) => <span>{s.name} {s.pct}%</span>)}
+      </figcaption>
+    </figure>
+
+    <div class="color-layout">
+      <div role="group" aria-label="Color tokens" class="swatches">
+        {
+          colorTokens.map((t) => (
+            <button type="button" class="swatch" aria-pressed={t.id === initial.id ? 'true' : 'false'} data-token={t.id}>
+              <span class="swatch__color" style={`background: ${t.hex}`} aria-hidden="true"></span>
+              <span class="swatch__text">
+                <span class="swatch__name">{t.name}</span>
+                <span class="swatch__hex">{t.hex}</span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <aside class="panel" aria-live="polite" aria-label="Selected token" data-panel style={`background: ${initial.hex}; color: ${readableText(initial.hex)}`}>
+        <p class="panel__var" data-sel="cssVar">{initial.cssVar}</p>
+        <p class="panel__name" data-sel="name">{initial.name}</p>
+        <p class="panel__hex" data-sel="hex">{initial.hex}</p>
+        <p class="panel__role" data-sel="role">{initial.role}</p>
+        <dl class="panel__table">
+          <div>
+            <dt>On Paper</dt>
+            <dd>
+              <span data-sel="onPaper">{onPaper.toFixed(2)}:1</span>
+              <strong data-sel="onPaperGrade" style={`color: ${gradeColor(grade(onPaper))}`}>{grade(onPaper)}</strong>
+            </dd>
+          </div>
+          <div>
+            <dt>With white text</dt>
+            <dd>
+              <span data-sel="onWhite">{onWhite.toFixed(2)}:1</span>
+              <strong data-sel="onWhiteGrade" style={`color: ${gradeColor(grade(onWhite))}`}>{grade(onWhite)}</strong>
+            </dd>
+          </div>
+        </dl>
+        <button type="button" class="btn btn--secondary btn--small" data-copy>Copy {initial.hex}</button>
+      </aside>
+    </div>
+
+    <div class="checker">
+      <div class="checker__controls">
+        <h3 class="checker__title">Contrast <span class="aside">pair checker</span></h3>
+        <p class="checker__text">Try any text color on any background from the palette.</p>
+        <p id="fg-label" class="checker__label">Text</p>
+        <div role="group" aria-labelledby="fg-label" class="checker__chips">
+          {
+            pairIds.map((id) => (
+              <button type="button" class="mini-chip" aria-pressed={id === pairFg.id ? 'true' : 'false'} data-fg={id}>
+                {byId[id].name}
+              </button>
+            ))
+          }
+        </div>
+        <p id="bg-label" class="checker__label">Background</p>
+        <div role="group" aria-labelledby="bg-label" class="checker__chips">
+          {
+            pairIds.map((id) => (
+              <button type="button" class="mini-chip" aria-pressed={id === pairBg.id ? 'true' : 'false'} data-bg={id}>
+                {byId[id].name}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div class="checker__preview" data-preview style={`background: ${pairBg.hex}; color: ${pairFg.hex}`}>
+        <div>
+          <p class="preview__big">Big heading</p>
+          <p class="preview__aside">with an italic aside</p>
+          <p class="preview__body">Body copy at 16px reads like this.</p>
+        </div>
+        <div class="preview__results" aria-live="polite">
+          <span data-pair="ratio">{pairRatio.toFixed(2)}:1</span>
+          <span>Body <span data-pair="normal">{grade(pairRatio)}</span></span>
+          <span>Large <span data-pair="large">{grade(pairRatio, true)}</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- (02) Type -->
+  <section id="type" class="type" aria-labelledby="type-title">
+    <div class="container type__inner">
+      <div class="type__intro">
+        <h2 id="type-title" class="section__title">
+          <span class="section__num">(02)</span>Type
+        </h2>
+        <p class="section__text">
+          Geist does the work. Instrument Serif italic adds a human aside. Geist Mono labels the details.
+        </p>
+        <div class="type__samples" aria-hidden="true">
+          <span class="sample-sans">Aa</span>
+          <span class="sample-serif">Aa</span>
+          <span class="sample-mono">Aa</span>
+        </div>
+      </div>
+      <div class="type__rows">
+        {
+          typeRows.map((row) => (
+            <div class="type__row">
+              <p class="type__meta">{row.meta}</p>
+              <p class={row.cls}>
+                {row.text}
+                {row.cls === 'spec-display' && <span class="dot">.</span>}
+              </p>
+            </div>
+          ))
+        }
+        <div class="type__row">
+          <p class="type__meta">label · Geist Mono 12</p>
+          <p><span class="spec-label">(01) Featured · 2026</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- (03) Components -->
+  <section id="components" class="components" aria-labelledby="comp-title" data-state="default">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="comp-title" class="section__title">
+          <span class="section__num section__num--ink">(03)</span>Components
+        </h2>
+        <div role="group" aria-label="Preview state" class="checker__chips">
+          {
+            Object.keys(stateNotes).map((s) => (
+              <button type="button" class="mini-chip" aria-pressed={s === 'default' ? 'true' : 'false'} data-state-btn={s}>
+                {s.charAt(0).toUpperCase() + s.slice(1)}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="comp-grid">
+        <div class="comp">
+          <p class="comp__label">Buttons · <span data-state-name>default</span></p>
+          <div class="comp__row" aria-hidden="true">
+            <span class="spec-btn spec-btn--primary">Primary</span>
+            <span class="spec-btn spec-btn--secondary">Secondary</span>
+            <span class="spec-link">Text link</span>
+          </div>
+          <p class="comp__note" data-state-note>{stateNotes.default}</p>
+        </div>
+
+        <div class="comp">
+          <p class="comp__label">Navigation</p>
+          <div class="comp__row comp__row--tight" aria-hidden="true">
+            <span class="spec-nav">Home</span>
+            <span class="spec-nav spec-nav--hover">Projects</span>
+            <span class="spec-nav spec-nav--current">System</span>
+            <span class="spec-nav">Books</span>
+          </div>
+          <p class="comp__note">Current page: a Cherry Rose block plus <code>aria-current="page"</code>. Hover: pink block.</p>
+        </div>
+
+        <div class="comp">
+          <p class="comp__label">Tags &amp; status</p>
+          <div class="comp__row comp__row--tight spec-tags" aria-hidden="true">
+            <span style="background: var(--pink)">On pink</span>
+            <span style="background: var(--ink); color: var(--powder)">On ink</span>
+            <span style="background: var(--rose); color: #fff">Featured</span>
+            <span style="border: 1px solid var(--ink); padding: 2px 8px">Outline</span>
+          </div>
+          <div class="comp__row comp__row--tight spec-status" aria-hidden="true">
+            <span style="background: var(--powder)">Want to read</span>
+            <span style="background: var(--teal); color: #fff">Reading</span>
+            <span style="background: var(--rose); color: #fff">Read</span>
+          </div>
+          <p class="comp__note">Color carries status, but every chip also has a label.</p>
+        </div>
+
+        <div class="comp">
+          <p class="comp__label">Project card tones</p>
+          <div class="tones" aria-hidden="true">
+            <span style="background: var(--rose)"></span>
+            <span style="background: var(--powder)"></span>
+            <span style="background: var(--ink)"></span>
+            <span style="background: var(--pink)"></span>
+            <span style="background: var(--surface)"></span>
+            <span style="background: var(--teal)"></span>
+          </div>
+          <p class="comp__note">Six tones, one per project. Hover lifts the card onto a hard black shadow.</p>
+        </div>
+
+        <div class="comp">
+          <p class="comp__label">Section heading</p>
+          <div aria-hidden="true">
+            <span class="spec-heading-num">(02)</span>
+            <span class="spec-heading">Experience<span class="aside"> &amp; work</span></span>
+          </div>
+          <p class="comp__note">A numbered label, a heavy word, then an italic aside. The signature of every section.</p>
+        </div>
+
+        <div class="comp">
+          <p class="comp__label">Book cover</p>
+          <div class="spec-book" aria-hidden="true">
+            <div class="spec-book__cover">
+              <span class="spec-book__t">Book title</span>
+              <span class="spec-book__a">AUTHOR</span>
+            </div>
+            <div>
+              <p class="spec-book__title">Book title</p>
+              <p class="spec-book__author">Author</p>
+            </div>
+          </div>
+          <p class="comp__note">Without a cover image, a type-set cover is generated from the palette.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- (04) Principles -->
+  <section id="principles" class="container section" aria-labelledby="pr-title">
+    <h2 id="pr-title" class="section__title"><span class="section__num">(04)</span>Principles</h2>
+    <ol class="principles">
+      <li class="pr pr--rose">
+        <p class="pr__num">01</p>
+        <p class="pr__title">Color with a job</p>
+        <p class="pr__text">Big color blocks set the rhythm; neutral space lets them breathe.</p>
+      </li>
+      <li class="pr pr--powder">
+        <p class="pr__num">02</p>
+        <p class="pr__title">Type with contrast</p>
+        <p class="pr__text">Heavy sans for structure, italic serif for voice.</p>
+      </li>
+      <li class="pr pr--ink">
+        <p class="pr__num">03</p>
+        <p class="pr__title">Honest content</p>
+        <p class="pr__text">No invented metrics, no skill bars, no links to nowhere.</p>
+      </li>
+      <li class="pr pr--pink">
+        <p class="pr__num">04</p>
+        <p class="pr__title">Accessible by default</p>
+        <p class="pr__text">AA contrast, visible focus, keyboard paths, reduced motion.</p>
+      </li>
+    </ol>
+  </section>
+</BaseLayout>
+
+<script>
+  import { colorTokens } from '../data/tokens';
+  import { contrastRatio, grade, readableText } from '../lib/contrast';
+
+  const byId = Object.fromEntries(colorTokens.map((t) => [t.id, t]));
+  const gradeColor = (g: string) => (g === 'Fail' ? 'var(--rose)' : 'var(--teal)');
+
+  // --- Swatches + selected panel ---
+  const panel = document.querySelector<HTMLElement>('[data-panel]');
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const swatches = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-token]'));
+  let selected = byId.rose;
+
+  const setText = (key: string, value: string) => {
+    const el = panel?.querySelector<HTMLElement>(`[data-sel="${key}"]`);
+    if (el) el.textContent = value;
+    return el;
+  };
+
+  function select(id: string) {
+    const t = byId[id];
+    if (!t || !panel) return;
+    selected = t;
+    swatches.forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.token === id)));
+    panel.style.background = t.hex;
+    panel.style.color = readableText(t.hex);
+    setText('cssVar', t.cssVar);
+    setText('name', t.name);
+    setText('hex', t.hex);
+    setText('role', t.role);
+    const p = contrastRatio(t.hex, '#F8F5F2');
+    const w = contrastRatio(t.hex, '#FFFFFF');
+    setText('onPaper', `${p.toFixed(2)}:1`);
+    setText('onWhite', `${w.toFixed(2)}:1`);
+    const pg = setText('onPaperGrade', grade(p));
+    const wg = setText('onWhiteGrade', grade(w));
+    if (pg) pg.style.color = gradeColor(grade(p));
+    if (wg) wg.style.color = gradeColor(grade(w));
+    if (copyBtn) copyBtn.textContent = `Copy ${t.hex}`;
+  }
+
+  swatches.forEach((s) => s.addEventListener('click', () => select(s.dataset.token ?? 'rose')));
+
+  copyBtn?.addEventListener('click', async () => {
+    const hex = selected.hex;
+    try {
+      await navigator.clipboard.writeText(hex);
+      copyBtn.textContent = `Copied ${hex}`;
+    } catch {
+      copyBtn.textContent = `Copy blocked — ${hex}`;
+    }
+  });
+
+  // --- Pair checker ---
+  const preview = document.querySelector<HTMLElement>('[data-preview]');
+  const fgBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-fg]'));
+  const bgBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-bg]'));
+  let fg = 'ink';
+  let bg = 'pink';
+
+  function updatePair() {
+    if (!preview) return;
+    const f = byId[fg].hex;
+    const b = byId[bg].hex;
+    const r = contrastRatio(f, b);
+    preview.style.background = b;
+    preview.style.color = f;
+    preview.querySelector('[data-pair="ratio"]')!.textContent = `${r.toFixed(2)}:1`;
+    preview.querySelector('[data-pair="normal"]')!.textContent = grade(r);
+    preview.querySelector('[data-pair="large"]')!.textContent = grade(r, true);
+    fgBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fg === fg)));
+    bgBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.bg === bg)));
+  }
+
+  fgBtns.forEach((x) => x.addEventListener('click', () => { fg = x.dataset.fg ?? fg; updatePair(); }));
+  bgBtns.forEach((x) => x.addEventListener('click', () => { bg = x.dataset.bg ?? bg; updatePair(); }));
+
+  // --- Component states ---
+  const notes: Record<string, string> = {
+    default: 'Rose with a hard black shadow for the one main action; paper with a black outline for the second.',
+    hover: 'Hover lifts the primary button onto its shadow and fills secondary with pink. 150ms, and off for reduced motion.',
+    focus: 'Keyboard focus: 2px Stormy Teal ring with an offset, on every interactive element.',
+    disabled: 'Disabled drops color and shadow, and always explains why nearby (e.g. “PDF not added yet”).',
+  };
+  const comps = document.querySelector<HTMLElement>('#components');
+  const stateBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-state-btn]'));
+  stateBtns.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const s = btn.dataset.stateBtn ?? 'default';
+      if (comps) comps.dataset.state = s;
+      stateBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const name = document.querySelector('[data-state-name]');
+      const note = document.querySelector('[data-state-note]');
+      if (name) name.textContent = s;
+      if (note) note.textContent = notes[s];
+    }),
+  );
+</script>
+
+<style>
+  /* Header */
+  .head {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .head__inner {
+    padding-top: clamp(56px, 8vw, 104px);
+  }
+  .head__eyebrow {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--pink);
+  }
+  .head__title {
+    margin: 16px 0 0;
+    font-size: clamp(56px, 9vw, 136px);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.88;
+  }
+  .head__title .aside {
+    color: var(--pink);
+    letter-spacing: -0.02em;
+  }
+  .head__row {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 48px;
+  }
+  .head__text {
+    flex: 999 1 420px;
+    max-width: 32em;
+    margin: 0;
+    font-size: 18px;
+    color: #c9ced2;
+  }
+  .jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .jumps a {
+    padding: 7px 12px;
+    border: 1px solid var(--muted);
+    border-radius: var(--radius);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 12px;
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .jumps a:hover {
+    border-color: var(--pink);
+    color: var(--pink);
+  }
+  .palette {
+    list-style: none;
+    margin: clamp(48px, 6vw, 72px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    border-top: 2px solid var(--paper);
+  }
+  .palette li {
+    min-height: 120px;
+    padding: 20px clamp(20px, 3vw, 32px) 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .palette__name {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .palette__hex {
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  /* Sections */
+  .section {
+    padding-block: clamp(56px, 8vw, 96px);
+  }
+  .section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 48px;
+  }
+  .section__title {
+    margin: 0;
+    font-size: clamp(40px, 5.4vw, 72px);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+  .section__title .aside {
+    color: var(--rose);
+  }
+  .section__num {
+    display: block;
+    margin-bottom: 10px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--rose);
+  }
+  .section__num--ink {
+    color: var(--ink);
+  }
+  .section__text {
+    margin: 0;
+    max-width: 30em;
+    color: var(--ink-2);
+  }
+
+  /* Share bar */
+  .share {
+    margin: 32px 0 0;
+  }
+  .share__bar {
+    height: 72px;
+    display: flex;
+    overflow: hidden;
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+  }
+  .share__legend {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Swatches */
+  .color-layout {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .swatches {
+    flex: 999 1 540px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+    gap: 14px;
+  }
+  .swatch {
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    background: var(--surface);
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+    font-family: var(--sans);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .swatch:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow);
+  }
+  .swatch[aria-pressed='true'] {
+    outline: 3px solid var(--rose);
+    outline-offset: 3px;
+  }
+  .swatch__color {
+    display: block;
+    height: 96px;
+    border-bottom: var(--outline);
+  }
+  .swatch__text {
+    display: block;
+    padding: 10px 12px;
+  }
+  .swatch__name {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .swatch__hex {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .panel {
+    flex: 1 1 320px;
+    align-self: flex-start;
+    padding: 28px;
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lift);
+  }
+  .panel__var {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  .panel__name {
+    margin: 6px 0 0;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .panel__hex {
+    margin: 4px 0 0;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-style: italic;
+  }
+  .panel__role {
+    margin: 18px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .panel__table {
+    margin: 18px 0 14px;
+    padding: 4px 14px;
+    background: var(--paper);
+    color: var(--ink);
+    border: var(--outline);
+    border-radius: var(--radius);
+    font-size: 14px;
+  }
+  .panel__table div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 0;
+  }
+  .panel__table div + div {
+    border-top: 1px solid var(--line);
+  }
+  .panel__table dd {
+    margin: 0;
+    display: flex;
+    gap: 6px;
+    font-family: var(--mono);
+  }
+
+  /* Checker */
+  .checker {
+    margin-top: 48px;
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+  }
+  .checker__controls {
+    flex: 1 1 360px;
+    padding: 28px;
+    background: var(--pink);
+  }
+  .checker__title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .checker__text {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .checker__label {
+    margin: 18px 0 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rose);
+  }
+  .checker__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mini-chip {
+    min-height: 36px;
+    padding: 7px 12px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .mini-chip:hover {
+    background: rgba(255, 255, 255, 0.6);
+  }
+  .mini-chip[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--pink);
+  }
+  .checker__preview {
+    flex: 1 1 360px;
+    min-height: 280px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    border-left: var(--outline);
+  }
+  .preview__big {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .preview__aside {
+    margin: 4px 0 0;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-style: italic;
+  }
+  .preview__body {
+    margin: 12px 0 0;
+    font-size: 16px;
+  }
+  .preview__results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .preview__results > span {
+    padding: 5px 9px;
+    background: var(--paper);
+    color: var(--ink);
+    border: var(--outline);
+    border-radius: 2px;
+  }
+
+  /* Type */
+  .type {
+    border-top: var(--outline);
+  }
+  .type__inner {
+    padding-block: clamp(56px, 8vw, 96px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 56px;
+  }
+  .type__intro {
+    flex: 1 1 260px;
+  }
+  .type__intro .section__text {
+    margin-top: 14px;
+    max-width: 22em;
+  }
+  .type__samples {
+    margin-top: 28px;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .sample-sans {
+    font-size: 96px;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 0.8;
+  }
+  .sample-serif {
+    font-family: var(--serif);
+    font-size: 96px;
+    font-style: italic;
+    line-height: 0.8;
+    color: var(--rose);
+  }
+  .sample-mono {
+    font-family: var(--mono);
+    font-size: 40px;
+    line-height: 1;
+    color: var(--teal);
+  }
+  .type__rows {
+    flex: 999 1 600px;
+    min-width: 0;
+    border-top: var(--outline);
+  }
+  .type__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .type__row:last-child {
+    border-bottom: 0;
+  }
+  .type__row > p {
+    margin: 0;
+  }
+  .type__meta {
+    flex: 1 1 150px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .type__row > p:last-child {
+    flex: 999 1 400px;
+  }
+  .spec-display {
+    font-size: clamp(44px, 6vw, 88px);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+  }
+  .dot {
+    color: var(--rose);
+  }
+  .spec-aside {
+    font-family: var(--serif);
+    font-size: clamp(32px, 3.6vw, 48px);
+    font-style: italic;
+    line-height: 1.05;
+  }
+  .spec-h3 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .spec-body {
+    max-width: 34em;
+    color: var(--ink-2);
+  }
+  .spec-label {
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: var(--ink);
+    color: var(--pink);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Components */
+  .components {
+    background: var(--powder);
+    border-block: var(--outline);
+    padding-block: clamp(56px, 8vw, 96px);
+  }
+  .comp-grid {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 18px;
+  }
+  .comp {
+    padding: 24px;
+    background: var(--paper);
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+  }
+  .comp__label {
+    margin: 0 0 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rose);
+  }
+  .comp__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .comp__row--tight {
+    gap: 6px;
+  }
+  .comp__row + .comp__row {
+    margin-top: 10px;
+  }
+  .comp__note {
+    margin: 18px 0 0;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .comp__note code {
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .spec-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 20px;
+    border: var(--outline);
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 600;
+    outline-offset: 4px;
+  }
+  .spec-btn--primary {
+    background: var(--rose);
+    color: #fff;
+    box-shadow: var(--shadow);
+  }
+  .spec-btn--secondary {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .spec-link {
+    color: var(--teal);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(9, 107, 114, 0.4);
+    text-underline-offset: 3px;
+    outline-offset: 4px;
+  }
+  /* States driven by data-state on the section */
+  [data-state='hover'] .spec-btn--primary {
+    background: var(--rose-deep);
+    box-shadow: var(--shadow-lift);
+    transform: translate(-2px, -2px);
+  }
+  [data-state='hover'] .spec-btn--secondary {
+    background: var(--pink);
+  }
+  [data-state='hover'] .spec-link {
+    color: var(--rose);
+    text-decoration-color: var(--wine);
+  }
+  [data-state='focus'] .spec-btn,
+  [data-state='focus'] .spec-link {
+    outline: 2px solid var(--teal);
+  }
+  [data-state='disabled'] .spec-btn {
+    background: transparent;
+    border-color: #9aa0a6;
+    color: var(--muted);
+    box-shadow: none;
+  }
+  [data-state='disabled'] .spec-link {
+    color: var(--muted);
+    text-decoration-color: transparent;
+  }
+
+  .spec-nav {
+    padding: 7px 12px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .spec-nav--hover {
+    background: var(--pink);
+  }
+  .spec-nav--current {
+    background: var(--rose);
+    color: #fff;
+  }
+  .spec-tags span {
+    padding: 3px 9px;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .spec-status span {
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .tones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tones span {
+    height: 64px;
+    border: var(--outline);
+    border-radius: var(--radius);
+  }
+  .spec-heading-num {
+    display: block;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--rose);
+  }
+  .spec-heading {
+    display: block;
+    margin-top: 4px;
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+  .spec-book {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .spec-book__cover {
+    width: 76px;
+    height: 114px;
+    padding: 8px 8px 8px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--rose);
+    color: #fff;
+    border: var(--outline);
+    border-radius: 2px 4px 4px 2px;
+    box-shadow: inset 4px 0 0 rgba(0, 0, 0, 0.2);
+  }
+  .spec-book__t {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.05;
+  }
+  .spec-book__a {
+    font-family: var(--mono);
+    font-size: 8px;
+  }
+  .spec-book__title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 24px;
+    font-style: italic;
+    line-height: 1.05;
+  }
+  .spec-book__author {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Principles */
+  .principles {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 16px;
+  }
+  .pr {
+    padding: 24px;
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+  }
+  .pr__num {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 48px;
+    font-style: italic;
+    line-height: 0.8;
+  }
+  .pr__title {
+    margin: 18px 0 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .pr__text {
+    margin: 6px 0 0;
+    font-size: 15px;
+  }
+  .pr--rose {
+    background: var(--rose);
+    color: #fff;
+  }
+  .pr--rose .pr__text {
+    color: #fbe7ed;
+  }
+  .pr--powder {
+    background: var(--powder);
+  }
+  .pr--ink {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .pr--ink .pr__num {
+    color: var(--pink);
+  }
+  .pr--ink .pr__text {
+    color: #c9ced2;
+  }
+  .pr--pink {
+    background: var(--pink);
+  }
+  .pr--pink .pr__num {
+    color: var(--rose);
+  }
+
+  @media (max-width: 760px) {
+    .checker__preview {
+      border-left: 0;
+      border-top: var(--outline);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .swatch:hover,
+    [data-state='hover'] .spec-btn--primary {
+      transform: none;
+    }
+  }
+</style>

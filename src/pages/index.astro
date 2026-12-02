@@ -1,0 +1,421 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import ExperienceCard from '../components/home/ExperienceCard.astro';
+import EducationCard from '../components/home/EducationCard.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { experience } from '../data/experience';
+import { education } from '../data/education';
+import { skills } from '../data/skills';
+
+// The download button turns on only when public/resume.pdf exists at build time.
+const resumeReady = fs.existsSync(path.join(process.cwd(), 'public', site.resumeFile));
+---
+
+<BaseLayout title={`${site.name} — ${site.role}`} currentPage="home" footer="full">
+  <Hero />
+
+  <!-- (01) About me -->
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="container about__inner">
+      <div class="about__label">
+        <p class="eyebrow">(01)</p>
+        <h2 id="about-title" class="small-title">About me</h2>
+      </div>
+      <div class="about__body">
+        <p class="about__lead">
+          {site.about.lead} <em>{site.about.leadAccent}</em>
+        </p>
+        <div class="about__paragraphs">
+          {site.about.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+        <ul class="interests" aria-label="Interests">
+          {site.about.interests.map((interest, i) => <li class={`interest interest--${i % 3}`}>{interest}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- (02) Experience & work -->
+  <section id="experience" class="experience" aria-labelledby="exp-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="exp-title" class="display">
+          <span class="num">(02)</span>Experience<span class="aside"> &amp; work</span>
+        </h2>
+        <p class="section-note">Most recent first. Concrete contributions only — no inflated numbers.</p>
+      </div>
+      <ol class="experience__list">
+        {experience.map((item) => <ExperienceCard item={item} />)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- (03) Education & honours -->
+  <section id="education" class="education container" aria-labelledby="edu-title">
+    <div class="education__label">
+      <p class="eyebrow">(03)</p>
+      <h2 id="edu-title" class="education__title">
+        Education<br /><span class="aside">&amp; honours</span>
+      </h2>
+    </div>
+    <div class="education__grid">
+      {education.map((item, i) => <EducationCard item={item} variant={i === 0 ? 'dark' : 'light'} />)}
+    </div>
+  </section>
+
+  <!-- (04) Toolbox -->
+  <section id="skills" class="toolbox" aria-labelledby="skills-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="skills-title" class="display">
+          <span class="num">(04)</span>Tool<span class="aside">box</span>
+        </h2>
+        <p class="section-note">
+          Technologies I’ve used in real work or shipped projects. No percentages — just honest categories.
+        </p>
+      </div>
+      <div class="toolbox__grid">
+        {
+          skills.map((group) => (
+            <div class={`tile tile--${group.style}`}>
+              <h3 class="tile__label">{group.label}</h3>
+              {group.style === 'teal' || group.style === 'pink' ? (
+                <ul class="tile__list">
+                  {group.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <ul class="tile__tags">
+                  {group.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- (05) Résumé -->
+  <section id="resume" class="resume container" aria-labelledby="resume-title">
+    <div class="resume__block">
+      <p class="resume__eyebrow">(05) Résumé</p>
+      <h2 id="resume-title" class="resume__title">
+        Everything,<br /><span class="aside">on one page.</span>
+      </h2>
+      <p class="resume__text">Experience, education and skills in a printable PDF.</p>
+      <div class="resume__actions">
+        {
+          resumeReady ? (
+            <>
+              <a href={`/${site.resumeFile}`} download={site.resumeDownloadName} class="resume__button">
+                <Icon name="download" size={18} /> Download résumé
+              </a>
+              <span class="resume__note">PDF · updated {site.resumeUpdated}</span>
+            </>
+          ) : (
+            <>
+              <button type="button" class="resume__button resume__button--pending" disabled aria-describedby="resume-note">
+                <Icon name="download" size={18} /> Download résumé
+              </button>
+              <span id="resume-note" class="resume__note">
+                PDF not added yet — drop resume.pdf into /public to enable.
+              </span>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .small-title {
+    margin: 6px 0 0;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .section-note {
+    margin: 0;
+    max-width: 22em;
+    font-size: 15px;
+  }
+
+  /* About */
+  .about {
+    border-top: var(--outline);
+  }
+  .about__inner {
+    padding-block: var(--section-y);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+  }
+  .about__label {
+    flex: 1 1 200px;
+  }
+  .about__body {
+    flex: 999 1 640px;
+    min-width: 0;
+  }
+  .about__lead {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(32px, 3.8vw, 52px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  .about__lead em {
+    color: var(--rose);
+  }
+  .about__paragraphs {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 24px 40px;
+    color: var(--ink-2);
+  }
+  .about__paragraphs p {
+    margin: 0;
+  }
+  .interests {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .interest {
+    padding: 6px 14px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+  .interest--0 {
+    background: var(--pink);
+  }
+  .interest--1 {
+    background: var(--powder);
+  }
+  .interest--2 {
+    padding: 4px 12px;
+    border: var(--outline);
+  }
+
+  /* Experience */
+  .experience {
+    background: var(--powder);
+    border-block: var(--outline);
+    padding-block: var(--section-y);
+  }
+  .experience__list {
+    list-style: none;
+    margin: 48px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Education */
+  .education {
+    padding-block: var(--section-y);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px 64px;
+  }
+  .education__label {
+    flex: 1 1 280px;
+  }
+  .education__title {
+    margin: 6px 0 0;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+  .education__title .aside {
+    color: var(--rose);
+  }
+  .education__grid {
+    flex: 999 1 640px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 20px;
+  }
+
+  /* Toolbox */
+  .toolbox {
+    background: var(--ink);
+    color: var(--paper);
+    padding-block: var(--section-y);
+  }
+  .toolbox .num,
+  .toolbox .aside {
+    color: var(--pink);
+  }
+  .toolbox .section-note {
+    color: #c9ced2;
+  }
+  .toolbox__grid {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+  }
+  .tile {
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    border: 1px solid #33373b;
+  }
+  .tile__label {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .tile__list {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+  }
+  .tile__tags {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tile__tags li {
+    padding: 4px 10px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-size: 15px;
+  }
+  .tile--teal {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .tile--teal .tile__label {
+    color: var(--teal-light);
+  }
+  .tile--pink {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--ink);
+  }
+  .tile--pink .tile__label {
+    color: var(--rose);
+  }
+  .tile--powder .tile__label,
+  .tile--powder .tile__tags {
+    color: var(--powder);
+  }
+  .tile--rose .tile__label,
+  .tile--rose .tile__tags {
+    color: var(--pink);
+  }
+
+  /* Résumé */
+  .resume {
+    padding-block: var(--section-y);
+  }
+  .resume__block {
+    padding: clamp(32px, 5vw, 64px);
+    background: var(--rose);
+    color: #fff;
+    border: var(--outline);
+    border-radius: var(--radius-lg);
+  }
+  .resume__eyebrow {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--pink);
+  }
+  .resume__title {
+    margin: 12px 0 0;
+    font-size: clamp(44px, 6vw, 80px);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+  .resume__text {
+    margin: 18px 0 0;
+    max-width: 30em;
+    color: #fbe7ed;
+  }
+  .resume__actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+  }
+  .resume__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 13px 22px;
+    background: #fff;
+    color: var(--rose);
+    border: var(--outline);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  a.resume__button:hover {
+    color: var(--rose);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-lift);
+  }
+  .resume__button--pending {
+    background: transparent;
+    color: #fff;
+    border: 2px dashed var(--pink);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .resume__note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--pink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a.resume__button:hover {
+      transform: none;
+    }
+  }
+</style>

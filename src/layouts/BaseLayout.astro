@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site, type PageId } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPage?: PageId;
+  footer?: 'full' | 'compact';
+  /** Page background behind the content (e.g. the rose tint on Books). */
+  background?: string;
+}
+
+const {
+  title,
+  description = `${site.name} — ${site.role} based in ${site.location}.`,
+  currentPage,
+  footer = 'compact',
+  background,
+} = Astro.props;
+
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#982649" />
+
+    <!-- Fonts. To self-host instead, install the @fontsource packages and import them here. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+  </head>
+  <body style={background ? `background: ${background}` : undefined}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader currentPage={currentPage} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter variant={footer} />
+  </body>
+</html>

@@ -1,0 +1,251 @@
+@import './tokens.css';
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--teal);
+}
+a:hover {
+  color: var(--rose);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Keep anchored sections clear of the sticky header */
+[id] {
+  scroll-margin-top: 84px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Utilities ---------- */
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--ink);
+  color: var(--pink);
+}
+.skip-link:focus {
+  left: 8px;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+/* Small numbered label: "(01)" */
+.eyebrow {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--rose);
+}
+
+/* Italic serif aside inside headings: "Experience <em class='aside'>& work</em>" */
+.aside {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+/* Big section heading */
+.display {
+  margin: 0;
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+.display .num {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Inline text link (teal, underlined) */
+.text-link {
+  color: var(--teal);
+  text-decoration: underline;
+  text-decoration-color: rgba(9, 107, 114, 0.4);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.text-link:hover {
+  color: var(--rose);
+  text-decoration-color: var(--wine);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: var(--outline);
+  border-radius: var(--radius);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.btn--primary {
+  background: var(--rose);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.btn--primary:hover {
+  background: var(--rose-deep);
+  color: #fff;
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lift);
+}
+.btn--secondary {
+  background: var(--paper);
+  color: var(--ink);
+}
+.btn--secondary:hover {
+  background: var(--pink);
+  color: var(--ink);
+}
+.btn--small {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+.btn--icon {
+  width: 48px;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.btn--icon:hover {
+  background: var(--ink);
+  color: var(--pink);
+}
+
+/* Filter / chip buttons */
+.chip {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: var(--outline);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.chip:hover {
+  background: var(--pink);
+}
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--pink);
+}
+.chip .count {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+/* ---------- Tags ---------- */
+.tags {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.tags li {
+  padding: 3px 9px;
+  border-radius: 2px;
+}
+.tags--pink li {
+  background: var(--pink);
+  color: var(--ink);
+}
+.tags--powder li {
+  background: var(--powder-tint);
+  border: 1px solid var(--powder);
+  padding: 2px 8px;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+  .btn--primary:hover {
+    transform: none;
+  }
+}
