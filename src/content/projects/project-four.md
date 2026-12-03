@@ -1,6 +1,6 @@
 ---
 title: '[Project name]'
-category: Professional
+category: Personal
 year: '[YYYY]'
 order: 4
 tone: pink

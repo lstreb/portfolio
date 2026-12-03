@@ -5,7 +5,7 @@ import ProjectCard from '../../components/projects/ProjectCard.astro';
 import { site } from '../../data/site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const categories = ['Professional', 'Academic', 'Personal'] as const;
+const categories = ['Academic', 'Personal'] as const;
 const counts = Object.fromEntries(categories.map((c) => [c, projects.filter((p) => p.data.category === c).length]));
 const total = String(projects.length).padStart(2, '0');
 ---
@@ -13,7 +13,7 @@ const total = String(projects.length).padStart(2, '0');
 <BaseLayout title={`Projects — ${site.name}`} currentPage="projects">
   <section class="head container" aria-labelledby="proj-title">
     <div class="head__title">
-      <p class="eyebrow">(Index) — professional, academic &amp; personal</p>
+      <p class="eyebrow">(Index) — academic &amp; personal</p>
       <h1 id="proj-title" class="title">
         Selected<br /><span class="aside">work</span><span class="dot" aria-hidden="true"></span>
       </h1>

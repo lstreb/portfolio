@@ -8,7 +8,7 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
-    category: z.enum(['Professional', 'Academic', 'Personal']),
+    category: z.enum(['Academic', 'Personal']),
     year: z.string(),
     order: z.number(),
     tone: z.enum(['rose', 'powder', 'ink', 'pink', 'paper', 'teal']).default('paper'),

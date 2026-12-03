@@ -1,21 +1,21 @@
 ---
-title: '[Project name]'
-category: Professional
-year: '[YYYY]'
+title: 'Bookworm'
+category: Personal
+year: '2026'
 order: 1
 tone: rose
-featured: true
+featured: false
 description: '[Two sentences: the problem it solves, who it is for and the core idea of the solution.]'
-tech: ['[Tech]', '[Tech]', '[Tech]']
+tech: ['React', '[Tech]', '[Tech]']
 live: https://project.example
 repo: https://github.com/your-username/project
 
-caseStudy: true
+caseStudy: false
 tagline: '[a short italic tagline for the project]'
 summary: '[A one-to-two sentence summary: what the project is, who it serves and the core idea behind it.]'
-myRole: '[Solo / Lead / Contributor]'
+myRole: 'Solo'
 timeline: '[Mmm — Mmm YYYY]'
-status: '[Live / Archived / In progress]'
+status: 'In progress'
 coverCaption: '[Caption describing the screen shown.]'
 ---
 
