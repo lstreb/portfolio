@@ -62,7 +62,6 @@ const stateNotes = {
           <a href="#color">01 Color</a>
           <a href="#type">02 Type</a>
           <a href="#components">03 Components</a>
-          <a href="#principles">04 Principles</a>
         </nav>
       </div>
     </div>
@@ -313,33 +312,6 @@ const stateNotes = {
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- (04) Principles -->
-  <section id="principles" class="container section" aria-labelledby="pr-title">
-    <h2 id="pr-title" class="section__title"><span class="section__num">(04)</span>Principles</h2>
-    <ol class="principles">
-      <li class="pr pr--rose">
-        <p class="pr__num">01</p>
-        <p class="pr__title">Color with a job</p>
-        <p class="pr__text">Big color blocks set the rhythm; neutral space lets them breathe.</p>
-      </li>
-      <li class="pr pr--powder">
-        <p class="pr__num">02</p>
-        <p class="pr__title">Type with contrast</p>
-        <p class="pr__text">Heavy sans for structure, italic serif for voice.</p>
-      </li>
-      <li class="pr pr--ink">
-        <p class="pr__num">03</p>
-        <p class="pr__title">Honest content</p>
-        <p class="pr__text">No invented metrics, no skill bars, no links to nowhere.</p>
-      </li>
-      <li class="pr pr--pink">
-        <p class="pr__num">04</p>
-        <p class="pr__title">Accessible by default</p>
-        <p class="pr__text">AA contrast, visible focus, keyboard paths, reduced motion.</p>
-      </li>
-    </ol>
   </section>
 </BaseLayout>
 
@@ -1095,64 +1067,6 @@ const stateNotes = {
     margin: 2px 0 0;
     font-size: 13px;
     color: var(--muted);
-  }
-
-  /* Principles */
-  .principles {
-    list-style: none;
-    margin: 32px 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-    gap: 16px;
-  }
-  .pr {
-    padding: 24px;
-    border: var(--outline);
-    border-radius: var(--radius-lg);
-  }
-  .pr__num {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: 48px;
-    font-style: italic;
-    line-height: 0.8;
-  }
-  .pr__title {
-    margin: 18px 0 0;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  .pr__text {
-    margin: 6px 0 0;
-    font-size: 15px;
-  }
-  .pr--rose {
-    background: var(--rose);
-    color: #fff;
-  }
-  .pr--rose .pr__text {
-    color: #fbe7ed;
-  }
-  .pr--powder {
-    background: var(--powder);
-  }
-  .pr--ink {
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .pr--ink .pr__num {
-    color: var(--pink);
-  }
-  .pr--ink .pr__text {
-    color: #c9ced2;
-  }
-  .pr--pink {
-    background: var(--pink);
-  }
-  .pr--pink .pr__num {
-    color: var(--rose);
   }
 
   @media (max-width: 760px) {

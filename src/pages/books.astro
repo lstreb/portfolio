@@ -36,7 +36,6 @@ const now = indexed.find(({ book }) => book.status === 'reading');
 const filters: { id: 'all' | BookStatus; label: string; count: number }[] = [
   { id: 'all', label: 'All', count: books.length },
   { id: 'reading', label: 'Reading', count: stats.reading },
-  { id: 'want', label: 'Want to read', count: stats.want },
   { id: 'read', label: 'Read', count: stats.read },
 ];
 ---
@@ -47,7 +46,7 @@ const filters: { id: 'all' | BookStatus; label: string; count: number }[] = [
       <div class="head__title">
         <p class="head__eyebrow">(Books) — a personal reading log</p>
         <h1 id="books-title" class="title">Reading<br />log<span class="dot">.</span></h1>
-        <p class="head__text">What I’m reading, what I’ve finished and what’s waiting on the nightstand.</p>
+        <p class="head__text">What I’m reading and what I’ve finished.</p>
       </div>
 
       <div class="nightstand">
@@ -76,7 +75,6 @@ const filters: { id: 'all' | BookStatus; label: string; count: number }[] = [
     <dl class="container stats__inner">
       <div class="stat"><dt>Read</dt><dd class="stat__num stat__num--pink">{stats.read}</dd></div>
       <div class="stat"><dt>Reading now</dt><dd class="stat__num stat__num--powder">{stats.reading}</dd></div>
-      <div class="stat"><dt>Want to read</dt><dd class="stat__num">{stats.want}</dd></div>
       <div class="stat"><dt>Finished in {year}</dt><dd class="stat__num stat__num--wine">{stats.thisYear}</dd></div>
     </dl>
   </div>
