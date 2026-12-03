@@ -1,40 +1,27 @@
-// Your personal details. Used by the header, hero, footer and page titles.
-// Replace every value in [brackets] with your own.
-
 export const site = {
-  name: '[Your Name]',
-  initials: 'YN',
+  name: 'Laura Streb',
+  initials: 'LS',
   role: 'Software developer',
-  location: '[City, Country]',
-  // Hero line: "builds <highlight> with care for the details."
-  highlight: '[what you build]',
-  intro:
-    '[One or two sentences on your technical interests and professional focus — the layer of the stack you love and the kind of teams you do your best work in.]',
-  email: 'hello@yourdomain.dev',
-  github: 'https://github.com/your-username',
-  linkedin: 'https://www.linkedin.com/in/your-username',
-  // Put your PDF at public/resume.pdf — the download button turns on by itself.
+  location: 'Porto Alegre, Brazil',
+  highlight: 'software',
+  github: 'https://github.com/lstreb',
+  linkedin: 'https://www.linkedin.com/in/laurastreb',
   resumeFile: 'resume.pdf',
-  resumeDownloadName: '[your-name]-resume.pdf',
-  resumeUpdated: '[Mmm YYYY]',
+  resumeDownloadName: '[laura-streb]-resume.pdf',
+  resumeUpdated: '[dec 2026]',
 
-  // Shown in the hero's "profile.ts" card.
   profile: {
-    focus: ['[area]', '[area]'],
-    stack: ['[tech]', '[tech]'],
-    basedIn: '[City]',
-    currently: '[Role] at [Company]',
+    stack: ['[ts]', '[java]', '[c++]'],
+    basedIn: 'Porto Alegre',
   },
 
-  // About me section.
   about: {
-    lead: '[A two-sentence introduction: who you are as a developer and what you love working on —]',
-    leadAccent: '[the part that makes you, you.]',
+    lead: "I love learning how things work and turning ideas into reality through code.",
+    leadAccent: "I'm always curious about what's possible with technology.",
     paragraphs: [
-      '[How you got into software, and one turning point that shaped the way you work.]',
-      '[What you focus on now, and where you want to grow next. Keep each paragraph to two or three sentences.]',
+      'As a Software Developer at SAP working on the Datasphere Catalog team, I contribute to innovative solutions in data management. My technical expertise encompasses Node.js, TypeScript, SQL and Java, which I also honed during my prior rotations in SAP’s Rotation Program, where I gained experience in the Datasphere Knowledge Graph and Deal Capture teams.',
+      'Recognized for my performance, I was selected for SAP’s Germany Experience Award, where I got the chance to visit SAP’s headquarters. My goal is to continuously advance my technical skills while contributing to impactful projects in the tech industry.',
     ],
-    interests: ['[Interest]', '[Interest]', '[Interest]'],
   },
 };
 

@@ -8,9 +8,8 @@ export interface SkillGroup {
 }
 
 export const skills: SkillGroup[] = [
-  { label: 'Languages', style: 'teal', items: ['[Language]', '[Language]', '[Language]'] },
-  { label: 'Frontend', style: 'powder', items: ['[Framework]', '[Library]', '[Library]'] },
-  { label: 'Backend', style: 'rose', items: ['[Framework]', '[Runtime]'] },
-  { label: 'Databases', style: 'powder', items: ['[Database]', '[Database]'] },
-  { label: 'Tools', style: 'pink', items: ['[Tool]', '[Tool]', '[Tool]'] },
+  { label: 'Languages', style: 'teal', items: ['Portuguese', 'English', 'French'] },
+  { label: 'Frontend', style: 'powder', items: ['React', 'SAP UI5', 'TypeScript', 'JavaScript'] },
+  { label: 'Backend', style: 'rose', items: ['Node.js', 'Java', 'C++'] },
+  { label: 'Databases', style: 'powder', items: ['SQL'] },
 ];

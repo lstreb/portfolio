@@ -10,37 +10,13 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  {
-    variant === 'full' ? (
-      <div class="container full">
-        <p class="lead">Let’s build something —</p>
-        <a href={`mailto:${site.email}`} class="email">
-          {site.email}
-        </a>
-        <div class="bottom">
-          <span class="links">
-            <a href={site.github} target="_blank" rel="noopener">GitHub ↗</a>
-            <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a href="/#resume">Résumé</a>
-          </span>
-          <span class="meta">
-            © {year} {site.name} · Built with Astro
-          </span>
-        </div>
-      </div>
-    ) : (
-      <div class="container compact">
-        <a href={`mailto:${site.email}`} class="email-small">
-          {site.email}
-        </a>
-        <span class="links">
-          <a href={site.github} target="_blank" rel="noopener">GitHub ↗</a>
-          <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
-        </span>
-        <span class="meta">© {year} {site.name}</span>
-      </div>
-    )
-  }
+  <div class="container compact">
+    <span class="links">
+      <a href={site.github} target="_blank" rel="noopener">GitHub ↗</a>
+      <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+    </span>
+    <span class="meta">© {year} {site.name}</span>
+  </div>
 </footer>
 
 <style>

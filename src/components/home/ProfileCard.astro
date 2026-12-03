@@ -5,10 +5,8 @@ import { site } from '../../data/site';
 const rows: [string, string | readonly string[]][] = [
   ['name', site.name],
   ['role', 'Software Developer'],
-  ['focus', site.profile.focus],
   ['stack', site.profile.stack],
   ['basedIn', site.profile.basedIn],
-  ['currently', site.profile.currently],
 ];
 
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

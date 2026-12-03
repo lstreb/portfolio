@@ -11,7 +11,6 @@ import { experience } from '../data/experience';
 import { education } from '../data/education';
 import { skills } from '../data/skills';
 
-// The download button turns on only when public/resume.pdf exists at build time.
 const resumeReady = fs.existsSync(path.join(process.cwd(), 'public', site.resumeFile));
 ---
 
@@ -32,9 +31,6 @@ const resumeReady = fs.existsSync(path.join(process.cwd(), 'public', site.resume
         <div class="about__paragraphs">
           {site.about.paragraphs.map((p) => <p>{p}</p>)}
         </div>
-        <ul class="interests" aria-label="Interests">
-          {site.about.interests.map((interest, i) => <li class={`interest interest--${i % 3}`}>{interest}</li>)}
-        </ul>
       </div>
     </div>
   </section>
@@ -46,7 +42,6 @@ const resumeReady = fs.existsSync(path.join(process.cwd(), 'public', site.resume
         <h2 id="exp-title" class="display">
           <span class="num">(02)</span>Experience<span class="aside"> &amp; work</span>
         </h2>
-        <p class="section-note">Most recent first. Concrete contributions only — no inflated numbers.</p>
       </div>
       <ol class="experience__list">
         {experience.map((item) => <ExperienceCard item={item} />)}
@@ -75,7 +70,7 @@ const resumeReady = fs.existsSync(path.join(process.cwd(), 'public', site.resume
           <span class="num">(04)</span>Tool<span class="aside">box</span>
         </h2>
         <p class="section-note">
-          Technologies I’ve used in real work or shipped projects. No percentages — just honest categories.
+          Technologies I’ve used in real work or made projects.
         </p>
       </div>
       <div class="toolbox__grid">
@@ -125,9 +120,6 @@ const resumeReady = fs.existsSync(path.join(process.cwd(), 'public', site.resume
               <button type="button" class="resume__button resume__button--pending" disabled aria-describedby="resume-note">
                 <Icon name="download" size={18} /> Download résumé
               </button>
-              <span id="resume-note" class="resume__note">
-                PDF not added yet — drop resume.pdf into /public to enable.
-              </span>
             </>
           )
         }

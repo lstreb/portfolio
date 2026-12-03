@@ -17,21 +17,19 @@ export interface Education {
 
 export const education: Education[] = [
   {
-    degree: '[Degree] in [Field]',
-    institution: '[University]',
-    start: '[YYYY]',
-    end: '[YYYY]',
-    note: '[Optional: relevant coursework or thesis.]',
-    honours: [
-      { name: '[Award or competition]', issuer: '[Issuer]', year: '[YYYY]' },
-      { name: '[Award or competition]', issuer: '[Issuer]', year: '[YYYY]' },
-    ],
+    degree: 'Bachelor Degree in Information Systems',
+    institution: 'Unisinos',
+    start: '2024',
+    end: '2027',
   },
   {
-    degree: '[Degree, certificate or bootcamp]',
-    institution: '[Institution]',
-    start: '[YYYY]',
-    end: '[YYYY]',
-    note: '[Optional: one line on focus or coursework.]',
+    degree: 'Technical Course in Electronics',
+    institution: 'Fundação Escola Técnica Liberato Salzano Vieira da Cunha',
+    start: '2020',
+    end: '2023',
+    honours: [
+      { name: 'Third place in Electrical Engineering at MOSTRATEC', issuer: 'MOSTRATEC', year: '2023' },
+      { name: 'OBMEP Bronze Medal', issuer: 'IMPA', year: '2022' },
+    ],
   },
 ];
