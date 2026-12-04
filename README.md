@@ -2,7 +2,7 @@
  
 My personal portfolio: who I am as a software developer, the projects I've built, and the design system behind the site.
  
-🌐 **Live site:** in progress
+🌐 **Live site:** [laurastreb.dev](https://laurastreb.dev)
  
 ## 📄 Pages
  
