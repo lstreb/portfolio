@@ -253,25 +253,19 @@ const stateNotes = {
             <span class="spec-nav">Home</span>
             <span class="spec-nav spec-nav--hover">Projects</span>
             <span class="spec-nav spec-nav--current">System</span>
-            <span class="spec-nav">Books</span>
           </div>
           <p class="comp__note">Current page: a Cherry Rose block plus <code>aria-current="page"</code>. Hover: pink block.</p>
         </div>
 
         <div class="comp">
-          <p class="comp__label">Tags &amp; status</p>
+          <p class="comp__label">Tags</p>
           <div class="comp__row comp__row--tight spec-tags" aria-hidden="true">
             <span style="background: var(--pink)">On pink</span>
             <span style="background: var(--ink); color: var(--powder)">On ink</span>
             <span style="background: var(--rose); color: #fff">Featured</span>
             <span style="border: 1px solid var(--ink); padding: 2px 8px">Outline</span>
           </div>
-          <div class="comp__row comp__row--tight spec-status" aria-hidden="true">
-            <span style="background: var(--powder)">Want to read</span>
-            <span style="background: var(--teal); color: #fff">Reading</span>
-            <span style="background: var(--rose); color: #fff">Read</span>
-          </div>
-          <p class="comp__note">Color carries status, but every chip also has a label.</p>
+          <p class="comp__note">Each tag pairs a color block with a readable label.</p>
         </div>
 
         <div class="comp">
@@ -294,21 +288,6 @@ const stateNotes = {
             <span class="spec-heading">Experience<span class="aside"> &amp; work</span></span>
           </div>
           <p class="comp__note">A numbered label, a heavy word, then an italic aside. The signature of every section.</p>
-        </div>
-
-        <div class="comp">
-          <p class="comp__label">Book cover</p>
-          <div class="spec-book" aria-hidden="true">
-            <div class="spec-book__cover">
-              <span class="spec-book__t">Book title</span>
-              <span class="spec-book__a">AUTHOR</span>
-            </div>
-            <div>
-              <p class="spec-book__title">Book title</p>
-              <p class="spec-book__author">Author</p>
-            </div>
-          </div>
-          <p class="comp__note">Without a cover image, a type-set cover is generated from the palette.</p>
         </div>
       </div>
     </div>
@@ -998,12 +977,6 @@ const stateNotes = {
     font-family: var(--mono);
     font-size: 12px;
   }
-  .spec-status span {
-    padding: 3px 10px;
-    border-radius: 2px;
-    font-size: 13px;
-    font-weight: 600;
-  }
   .tones {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1027,46 +1000,6 @@ const stateNotes = {
     font-weight: 700;
     letter-spacing: -0.05em;
     line-height: 0.95;
-  }
-  .spec-book {
-    display: flex;
-    align-items: flex-end;
-    gap: 14px;
-  }
-  .spec-book__cover {
-    width: 76px;
-    height: 114px;
-    padding: 8px 8px 8px 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: var(--rose);
-    color: #fff;
-    border: var(--outline);
-    border-radius: 2px 4px 4px 2px;
-    box-shadow: inset 4px 0 0 rgba(0, 0, 0, 0.2);
-  }
-  .spec-book__t {
-    font-family: var(--serif);
-    font-size: 15px;
-    font-style: italic;
-    line-height: 1.05;
-  }
-  .spec-book__a {
-    font-family: var(--mono);
-    font-size: 8px;
-  }
-  .spec-book__title {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: 24px;
-    font-style: italic;
-    line-height: 1.05;
-  }
-  .spec-book__author {
-    margin: 2px 0 0;
-    font-size: 13px;
-    color: var(--muted);
   }
 
   @media (max-width: 760px) {

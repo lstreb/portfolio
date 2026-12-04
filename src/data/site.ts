@@ -25,11 +25,10 @@ export const site = {
   },
 };
 
-export type PageId = 'home' | 'projects' | 'system' | 'books';
+export type PageId = 'home' | 'projects' | 'system';
 
 export const nav: { id: PageId; label: string; href: string }[] = [
   { id: 'home', label: 'Home', href: '/' },
   { id: 'projects', label: 'Projects', href: '/projects' },
   { id: 'system', label: 'System', href: '/system' },
-  { id: 'books', label: 'Books', href: '/books' },
 ];

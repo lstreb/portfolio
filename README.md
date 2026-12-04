@@ -1,6 +1,6 @@
 # 👋 Laura's Portfolio
  
-My personal portfolio: who I am as a software developer, the projects I've built, the design system behind the site, and what I'm reading.
+My personal portfolio: who I am as a software developer, the projects I've built, and the design system behind the site.
  
 🌐 **Live site:** in progress
  
@@ -12,7 +12,6 @@ My personal portfolio: who I am as a software developer, the projects I've built
 | 💼 **Projects** | Professional, academic and personal projects |
 | 🔍 **Project detail** | Problem, solution, technical decisions, implementation and outcomes |
 | 🎨 **System** | The site's live design system: color tokens with contrast ratios, a contrast pair checker, typography and components in each state |
-| 📚 **Books** | A reading log with what I'm reading now, reading stats, search and status filters |
  
 ## 🛠️ Built with
  
@@ -37,10 +36,10 @@ Every color, type style and component is documented on the System page.
 src/
   components/        Header, footer, icons and page components
   content/projects/  One Markdown file per project
-  data/              Site details, experience, education, skills, books and color tokens
+  data/              Site details, experience, education, skills and color tokens
   layouts/           Base layout (head, header, footer)
   lib/               Contrast helpers used on the System page
-  pages/             Routes: /, /projects, /projects/[slug], /system, /books, 404
+  pages/             Routes: /, /projects, /projects/[slug], /system, 404
   styles/            Design tokens and global styles
 public/              Favicon, robots.txt and résumé PDF
 ```
@@ -55,7 +54,6 @@ All content lives in data files, so updating the site doesn't touch the layouts:
 | Experience | `src/data/experience.ts` |
 | Education | `src/data/education.ts` |
 | Skills | `src/data/skills.ts` |
-| Books | `src/data/books.ts` |
 | Projects | `src/content/projects/*.md` |
 | Résumé | `public/resume.pdf` |
  
