@@ -9,7 +9,7 @@ My personal portfolio: who I am as a software developer, the projects I've built
 | Page | What it shows |
 | --- | --- |
 | 🏠 **Home** | Introduction, About me, Experience & work, Education & honours, Toolbox, and a résumé download |
-| 💼 **Projects** | Professional, academic and personal projects |
+| 💼 **Projects** | Academic and personal projects, filterable by category |
 | 🔍 **Project detail** | Problem, solution, technical decisions, implementation and outcomes |
 | 🎨 **System** | The site's live design system: color tokens with contrast ratios, a contrast pair checker, typography and components in each state |
  
@@ -17,9 +17,9 @@ My personal portfolio: who I am as a software developer, the projects I've built
  
 - 🚀 **[Astro](https://astro.build):** static pages with zero JavaScript by default
 - **TypeScript:** typed data files and components
-- **Content collection:s** projects written in Markdown and validated with Zod
+- **Content collections:** projects written in Markdown and validated with Zod
 - **Plain CSS:** design tokens as CSS variables and scoped component styles, no UI framework
-- **Small vanilla scripts:** only where the page is interactive: mobile menu, filters, search and the System tools
+- **Small vanilla scripts:** only where the page is interactive: mobile menu, project filters and the System tools
 
 ## 🎨 Design
  
