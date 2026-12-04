@@ -8,10 +8,10 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/laurastreb',
   resumeFile: 'resume.pdf',
   resumeDownloadName: '[laura-streb]-resume.pdf',
-  resumeUpdated: '[dec 2026]',
+  resumeUpdated: 'dec 2026',
 
   profile: {
-    stack: ['[ts]', '[java]', '[c++]'],
+    stack: ['ts', 'java', 'c++'],
     basedIn: 'Porto Alegre',
   },
 

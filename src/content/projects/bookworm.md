@@ -5,10 +5,9 @@ year: '2026'
 order: 1
 tone: rose
 featured: false
-description: '[Two sentences: the problem it solves, who it is for and the core idea of the solution.]'
-tech: ['React', '[Tech]', '[Tech]']
-live: https://project.example
-repo: https://github.com/your-username/project
+description: "Reading is more fun with friends, but most book trackers feel like private spreadsheets. Bookworm is a social book tracker for web and mobile where readers shelve the books they've read, log their progress and see what their friends are reading."
+tech: ['React', 'React Native', 'Node.js']
+repo: https://github.com/lstreb/bookworm
 
 caseStudy: false
 tagline: '[a short italic tagline for the project]'
