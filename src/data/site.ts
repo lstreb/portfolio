@@ -3,7 +3,6 @@ export const site = {
   initials: 'LS',
   role: 'Software developer',
   location: 'Porto Alegre, Brazil',
-  highlight: 'software',
   github: 'https://github.com/lstreb',
   linkedin: 'https://www.linkedin.com/in/laurastreb',
   resumeFile: 'resume.pdf',

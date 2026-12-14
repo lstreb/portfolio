@@ -2,10 +2,10 @@
 title: 'Bookworm'
 category: Personal
 year: '2026'
-order: 1
-tone: rose
+order: 2
+tone: powder
 featured: false
-description: "Reading is more fun with friends, but most book trackers feel like private spreadsheets. Bookworm is a social book tracker for web and mobile where readers shelve the books they've read, log their progress and see what their friends are reading."
+description: "Bookworm is a social book tracker for web and mobile where readers shelve the books they've read, log their progress and see what their friends are reading."
 tech: ['React', 'React Native', 'Node.js']
 repo: https://github.com/lstreb/bookworm
 
